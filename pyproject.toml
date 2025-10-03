@@ -1,0 +1,73 @@
+[tool.poetry]
+name = "auth-backend"
+version = "0.1.0"
+description = "Authentication backend using FastAPI"
+authors = ["vishal-PTF <vishal.v@thepioneerfuture.com>"]
+readme = "README.md"
+# packages = [{include = "app", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.117.1"
+uvicorn = "^0.37.0"
+taskipy = "^1.14.1"
+python-dotenv = "^1.1.0"
+gunicorn = "^23.0.0"
+pydantic = "^2.11.1"
+pydantic-settings = "^2.8.1"
+httpx = "^0.28.1"
+pytest = "^8.3.5"
+loguru = "^0.7.3"
+starlette-context = "^0.4.0"
+sqlalchemy = "^2.0.43"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+passlib = "^1.7.4"
+python-multipart = "^0.0.20"
+alembic = "^1.16.5"
+psycopg2-binary = "^2.9.10"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.2.0"
+ruff = "^0.11.2"
+isort = "^6.0.1"
+black = "^25.1.0"
+autoflake = "^2.3.1"
+flake8 = "^7.2.0"
+pytest-asyncio = "^0.24.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.taskipy.tasks]
+app = "uvicorn src.app.main:app --reload --host 0.0.0.0 --port 9000"
+lint = "ruff check ."
+format = "black ."
+test = "pytest"
+install-hooks = "pre-commit install"
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+    "ARG001", # unused arguments in functions
+]
+ignore = [
+    "E501", # line too long, handled by black
+    "B008", # do not perform function calls in argument defaults
+    "W191", # indentation contains tabs
+    "B904", # Allow raising exceptions without from e, for HTTPException
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]
+python_files = "test_*.py"
